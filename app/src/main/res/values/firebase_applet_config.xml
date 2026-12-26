@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-wavecraf-e085bd10-63e8-46cc-b68b-e1fce4da568b</string>
+    <string name="recaptcha_site_key" translatable="false">6Lfcg1EuAAAAAN7DGgYGhu8BCysk1azNgxi5Zt5V</string>
+</resources>

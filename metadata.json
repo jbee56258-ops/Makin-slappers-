@@ -1,0 +1,8 @@
+{
+  "name": "Remix Wavecraft",
+  "description": "Turn simple text prompts into complete AI-generated songs with lyrics, chord progressions, arrangements, and real-time synthesized playback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

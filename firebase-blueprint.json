@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "TrackSection": {
+      "title": "TrackSection",
+      "description": "A single structured musical section within a generated song or idea",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Section label such as Intro, Verse 1, Chorus, Bridge, Outro" },
+        "lyrics": { "type": "string", "description": "Lyrics for the section, empty string for instrumentals" },
+        "chords": { "type": "array", "description": "Chord symbols played across the section bars" },
+        "bars": { "type": "integer", "description": "Number of 4/4 bars in this section" },
+        "energy": { "type": "number", "description": "Normalized arrangement energy from 0.1 to 1.0" },
+        "melodyNotes": { "type": "array", "description": "MIDI pitch integers for eighth-note melody steps (0 for rest)" }
+      },
+      "required": ["name", "lyrics", "chords", "bars", "energy", "melodyNotes"]
+    },
+    "SongTrack": {
+      "title": "SongTrack",
+      "description": "A user-owned AI-generated song or track idea with playable synth arrangement",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning user" },
+        "title": { "type": "string", "description": "Track title" },
+        "prompt": { "type": "string", "description": "Original text prompt used to generate the track" },
+        "mode": { "type": "string", "enum": ["FULL_SONG", "IDEA"], "description": "Generation mode" },
+        "genre": { "type": "string", "description": "Primary music genre" },
+        "mood": { "type": "string", "description": "Emotional vibe or mood" },
+        "bpm": { "type": "integer", "description": "Tempo in beats per minute (50..200)" },
+        "musicalKey": { "type": "string", "description": "Musical key signature" },
+        "summary": { "type": "string", "description": "Producer arrangement summary" },
+        "instrumental": { "type": "boolean", "description": "True when track has no lyrics" },
+        "favorite": { "type": "boolean", "description": "True when starred by the user" },
+        "drumStyle": { "type": "string", "description": "Drum groove preset" },
+        "leadTimbre": { "type": "string", "description": "Lead synth timbre preset" },
+        "bassStyle": { "type": "string", "description": "Bass synth preset" },
+        "swingAmount": { "type": "number", "description": "Swing offset from 0.0 to 0.45" },
+        "instruments": { "type": "array", "description": "List of key instruments" },
+        "sections": { "type": "array", "description": "Ordered list of TrackSection objects" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "prompt",
+        "mode",
+        "genre",
+        "mood",
+        "bpm",
+        "musicalKey",
+        "summary",
+        "instrumental",
+        "favorite",
+        "drumStyle",
+        "leadTimbre",
+        "bassStyle",
+        "swingAmount",
+        "instruments",
+        "sections",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/SongTrack" },
+      "description": "Private user library of AI-generated songs and musical track ideas"
+    }
+  }
+}

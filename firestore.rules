@@ -1,0 +1,87 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTrack(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 600 &&
+        data.mode in ['FULL_SONG', 'IDEA'] &&
+        data.genre is string && data.genre.size() >= 1 && data.genre.size() <= 40 &&
+        data.mood is string && data.mood.size() >= 1 && data.mood.size() <= 40 &&
+        data.bpm is int && data.bpm >= 50 && data.bpm <= 200 &&
+        data.musicalKey is string && data.musicalKey.size() >= 1 && data.musicalKey.size() <= 24 &&
+        data.summary is string && data.summary.size() <= 600 &&
+        data.instrumental is bool &&
+        data.favorite is bool &&
+        data.drumStyle is string && data.drumStyle.size() >= 1 && data.drumStyle.size() <= 40 &&
+        data.leadTimbre is string && data.leadTimbre.size() >= 1 && data.leadTimbre.size() <= 40 &&
+        data.bassStyle is string && data.bassStyle.size() >= 1 && data.bassStyle.size() <= 40 &&
+        (data.swingAmount is int || data.swingAmount is float) &&
+        data.swingAmount >= 0 && data.swingAmount <= 0.45 &&
+        data.instruments is list && data.instruments.size() <= 12 &&
+        (data.instruments.size() == 0 || data.instruments[0] is string) &&
+        data.sections is list && data.sections.size() <= 12 &&
+        (data.sections.size() == 0 || data.sections[0] is map) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/tracks/{trackId} {
+      allow get: if isOwner(userId) && isValidId(trackId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(trackId) &&
+        incoming().keys().hasAll([
+          'userId', 'title', 'prompt', 'mode', 'genre', 'mood', 'bpm', 'musicalKey',
+          'summary', 'instrumental', 'favorite', 'drumStyle', 'leadTimbre', 'bassStyle',
+          'swingAmount', 'instruments', 'sections', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'title', 'prompt', 'mode', 'genre', 'mood', 'bpm', 'musicalKey',
+          'summary', 'instrumental', 'favorite', 'drumStyle', 'leadTimbre', 'bassStyle',
+          'swingAmount', 'instruments', 'sections', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidTrack(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(trackId) &&
+        isValidTrack(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['sections', 'updatedAt'])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(trackId);
+    }
+  }
+}

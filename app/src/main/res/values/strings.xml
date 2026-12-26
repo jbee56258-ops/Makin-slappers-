@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Wavecraft</string>
+    <string name="auth_tagline">From a simple idea to a complete playable track.</string>
+    <string name="auth_subtitle">Generate songs, lyrics, chord progressions, and live synthesized arrangements in seconds.</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_player">Deck</string>
+    <string name="nav_library">Library</string>
+    <string name="studio_hero_title">Create your next track</string>
+    <string name="studio_hero_subtitle">Describe a vibe, story, or beat idea.</string>
+    <string name="prompt_placeholder">e.g. Dreamy synthwave drive along a neon coast with warm retro chorus…</string>
+    <string name="mode_full_song">Full Song</string>
+    <string name="mode_idea">Quick Idea</string>
+    <string name="action_generate_track">Generate Track</string>
+    <string name="action_generating">Composing…</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_remix">AI Remix</string>
+    <string name="action_share_audio">Export &amp; Share WAV</string>
+    <string name="action_share_lyrics">Share Lyric Sheet</string>
+    <string name="action_edit_lyrics">Edit Lyrics</string>
+    <string name="action_delete_track">Delete Track</string>
+    <string name="library_empty_title">Your studio vault is empty</string>
+    <string name="library_empty_subtitle">Turn a text prompt into your first complete song with chords, lyrics, and playable audio.</string>
+    <string name="library_empty_cta">Open Studio</string>
+    <string name="error_empty_prompt">Describe a song idea or mood first.</string>
+    <string name="error_generation_timeout">Composition timed out. Please try again.</string>
+    <string name="error_sign_in_no_activity">Unable to launch Google Sign-In without an Activity context.</string>
+    <string name="error_sign_in_missing_client">Google Sign-In configuration is missing.</string>
+</resources>
